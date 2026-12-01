@@ -1,0 +1,728 @@
+{
+  "id": "a1b2c3d4-1605-4000-8000-000000000001",
+  "version": "2.0",
+  "name": "URGEN – Automação Selenium IDE (UC005 – CT-01 a CT-07)",
+  "url": "https://guicarramiloceub.github.io/testes/prototipo-urgen/",
+  "tests": [
+    {
+      "id": "10000000-0000-4000-8000-000000000001",
+      "name": "CT-01 – Cálculo anual Professor (Titulação + Produção)",
+      "commands": [
+        {
+          "id": "c01-01",
+          "comment": "Abre o protótipo hospedado no GitHub Pages",
+          "command": "open",
+          "target": "index.html",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c01-02",
+          "comment": "Limpa localStorage para garantir massa inicial limpa",
+          "command": "executeScript",
+          "target": "localStorage.removeItem('urgen_uc005_mock_v2');",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c01-03",
+          "comment": "Recarrega a página com a base limpa",
+          "command": "open",
+          "target": "index.html",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c01-04",
+          "comment": "Preenche credenciais do perfil RH (compatível com Firefox moderno sem initKeyEvent)",
+          "command": "executeScript",
+          "target": "document.getElementById('login-email').value='rh.teste@urgen.edu.br'; document.getElementById('login-password').value='Urgen@2026';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c01-06",
+          "comment": "Efetua login como RH",
+          "command": "click",
+          "target": "id=btn-login-submit",
+          "targets": [["id=btn-login-submit", "id"]],
+          "value": ""
+        },
+        {
+          "id": "c01-07",
+          "comment": "Seleciona Ano-Base 2026",
+          "command": "select",
+          "target": "id=calc-ano",
+          "targets": [["id=calc-ano", "id"]],
+          "value": "value=2026"
+        },
+        {
+          "id": "c01-08",
+          "comment": "Filtra categoria Professor",
+          "command": "select",
+          "target": "id=calc-cat",
+          "targets": [["id=calc-cat", "id"]],
+          "value": "value=Professor"
+        },
+        {
+          "id": "c01-09",
+          "comment": "Executa prévia do cálculo anual",
+          "command": "click",
+          "target": "id=btn-executar-calculo",
+          "targets": [["id=btn-executar-calculo", "id"]],
+          "value": ""
+        },
+        {
+          "id": "c01-10",
+          "comment": "Valida adicionais de Doutorado (+25%) + Produção Científica (+10%)",
+          "command": "assertElementPresent",
+          "target": "xpath=//tbody/tr[th[contains(., 'Prof. João Silva')]]/td[3][contains(., 'Doutorado (+25%)') and contains(., 'Produção Científica (+10%)')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c01-11",
+          "comment": "Valida novo salário exato R$ 11.475,00",
+          "command": "assertElementPresent",
+          "target": "xpath=//tbody/tr[th[contains(., 'Prof. João Silva')]]/td[4][contains(., '11.475,00')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c01-12",
+          "comment": "Aciona Confirmar e Gravar Histórico",
+          "command": "click",
+          "target": "id=btn-confirmar-calculo",
+          "targets": [["id=btn-confirmar-calculo", "id"]],
+          "value": ""
+        },
+        {
+          "id": "c01-13",
+          "comment": "Confirma na caixa de diálogo crítica (RF017)",
+          "command": "click",
+          "target": "id=confirm-accept-btn",
+          "targets": [["id=confirm-accept-btn", "id"]],
+          "value": ""
+        },
+        {
+          "id": "c01-14",
+          "comment": "Valida mensagem de confirmação do fechamento",
+          "command": "assertText",
+          "target": "id=status-banner-text",
+          "targets": [["id=status-banner-text", "id"]],
+          "value": "Cálculo anual confirmado! Histórico gravado com sucesso."
+        },
+        {
+          "id": "c01-15",
+          "comment": "Acessa Logs de Auditoria para comprovar RF017",
+          "command": "click",
+          "target": "css=button[data-tab=\"rh-logs\"]",
+          "targets": [["css=button[data-tab=\"rh-logs\"]", "css:finder"]],
+          "value": ""
+        },
+        {
+          "id": "c01-16",
+          "comment": "Confirma registro FECHAMENTO_SALARIAL_ANUAL no log",
+          "command": "assertElementPresent",
+          "target": "xpath=//tbody//code[normalize-space(.)='FECHAMENTO_SALARIAL_ANUAL']",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000002",
+      "name": "CT-02 – Cálculo anual Funcionário (Função Financeira + Avaliação 9,5)",
+      "commands": [
+        {
+          "id": "c02-01",
+          "comment": "Abre o protótipo",
+          "command": "open",
+          "target": "index.html",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c02-02",
+          "comment": "Limpa base mockada",
+          "command": "executeScript",
+          "target": "localStorage.removeItem('urgen_uc005_mock_v2');",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c02-03",
+          "comment": "Recarrega página limpa",
+          "command": "open",
+          "target": "index.html",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c02-04",
+          "comment": "Preenche credenciais do perfil RH",
+          "command": "executeScript",
+          "target": "document.getElementById('login-email').value='rh.teste@urgen.edu.br'; document.getElementById('login-password').value='Urgen@2026';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c02-06",
+          "comment": "Submete login",
+          "command": "click",
+          "target": "id=btn-login-submit",
+          "targets": [["id=btn-login-submit", "id"]],
+          "value": ""
+        },
+        {
+          "id": "c02-07",
+          "comment": "Seleciona Ano-Base 2026",
+          "command": "select",
+          "target": "id=calc-ano",
+          "targets": [["id=calc-ano", "id"]],
+          "value": "value=2026"
+        },
+        {
+          "id": "c02-08",
+          "comment": "Filtra categoria Funcionário",
+          "command": "select",
+          "target": "id=calc-cat",
+          "targets": [["id=calc-cat", "id"]],
+          "value": "value=Funcionário"
+        },
+        {
+          "id": "c02-09",
+          "comment": "Executa cálculo anual",
+          "command": "click",
+          "target": "id=btn-executar-calculo",
+          "targets": [["id=btn-executar-calculo", "id"]],
+          "value": ""
+        },
+        {
+          "id": "c02-10",
+          "comment": "Valida adicionais da Ana Paula Costa (Função Financeira +15% e Avaliação 9,5 +8%)",
+          "command": "assertElementPresent",
+          "target": "xpath=//tbody/tr[th[contains(., 'Ana Paula Costa')]]/td[3][contains(., 'Financeira (+15%)') and contains(., 'Avaliação 9,5 (+8%)')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c02-11",
+          "comment": "Valida novo salário exato R$ 6.396,00",
+          "command": "assertElementPresent",
+          "target": "xpath=//tbody/tr[th[contains(., 'Ana Paula Costa')]]/td[4][contains(., '6.396,00')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c02-12",
+          "comment": "Grava fechamento anual",
+          "command": "click",
+          "target": "id=btn-confirmar-calculo",
+          "targets": [["id=btn-confirmar-calculo", "id"]],
+          "value": ""
+        },
+        {
+          "id": "c02-13",
+          "comment": "Confirma diálogo",
+          "command": "click",
+          "target": "id=confirm-accept-btn",
+          "targets": [["id=confirm-accept-btn", "id"]],
+          "value": ""
+        },
+        {
+          "id": "c02-14",
+          "comment": "Confirma mensagem de sucesso",
+          "command": "assertText",
+          "target": "id=status-banner-text",
+          "targets": [["id=status-banner-text", "id"]],
+          "value": "Cálculo anual confirmado! Histórico gravado com sucesso."
+        }
+      ]
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000003",
+      "name": "CT-03 – Isolamento de Evoluções Recusadas e Pendentes (Detecta DEF-01)",
+      "commands": [
+        {
+          "id": "c03-01",
+          "comment": "Abre o protótipo",
+          "command": "open",
+          "target": "index.html",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c03-02",
+          "comment": "Limpa base mockada",
+          "command": "executeScript",
+          "target": "localStorage.removeItem('urgen_uc005_mock_v2');",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c03-03",
+          "comment": "Recarrega página limpa",
+          "command": "open",
+          "target": "index.html",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c03-04",
+          "comment": "Preenche credenciais do perfil RH",
+          "command": "executeScript",
+          "target": "document.getElementById('login-email').value='rh.teste@urgen.edu.br'; document.getElementById('login-password').value='Urgen@2026';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c03-06",
+          "comment": "Submete login",
+          "command": "click",
+          "target": "id=btn-login-submit",
+          "targets": [["id=btn-login-submit", "id"]],
+          "value": ""
+        },
+        {
+          "id": "c03-07",
+          "comment": "Seleciona Ano-Base 2026",
+          "command": "select",
+          "target": "id=calc-ano",
+          "targets": [["id=calc-ano", "id"]],
+          "value": "value=2026"
+        },
+        {
+          "id": "c03-08",
+          "comment": "Filtra Funcionário",
+          "command": "select",
+          "target": "id=calc-cat",
+          "targets": [["id=calc-cat", "id"]],
+          "value": "value=Funcionário"
+        },
+        {
+          "id": "c03-09",
+          "comment": "Executa prévia salarial",
+          "command": "click",
+          "target": "id=btn-executar-calculo",
+          "targets": [["id=btn-executar-calculo", "id"]],
+          "value": ""
+        },
+        {
+          "id": "c03-10",
+          "comment": "Verifica que a evolução Recusada (Financeira) de Carlos Mendes foi ignorada",
+          "command": "assertElementNotPresent",
+          "target": "xpath=//tbody/tr[th[contains(., 'Carlos Mendes')]]/td[3][contains(., 'Financeira')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c03-11",
+          "comment": "ESPERADO = R$ 6.720,00 (apenas +12% Aprovada). DEVE FALHAR revelando DEF-01 (sistema calcula R$ 7.440,00 somando evolução Pendente)!",
+          "command": "assertElementPresent",
+          "target": "xpath=//tbody/tr[th[contains(., 'Carlos Mendes')]]/td[4][contains(., '6.720,00')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000004",
+      "name": "CT-04 – Servidor sem novas evoluções no ano mantém salário vigente",
+      "commands": [
+        {
+          "id": "c04-01",
+          "comment": "Abre o protótipo",
+          "command": "open",
+          "target": "index.html",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c04-02",
+          "comment": "Limpa base mockada",
+          "command": "executeScript",
+          "target": "localStorage.removeItem('urgen_uc005_mock_v2');",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c04-03",
+          "comment": "Recarrega página limpa",
+          "command": "open",
+          "target": "index.html",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c04-04",
+          "comment": "Preenche credenciais do perfil RH",
+          "command": "executeScript",
+          "target": "document.getElementById('login-email').value='rh.teste@urgen.edu.br'; document.getElementById('login-password').value='Urgen@2026';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c04-06",
+          "comment": "Submete login",
+          "command": "click",
+          "target": "id=btn-login-submit",
+          "targets": [["id=btn-login-submit", "id"]],
+          "value": ""
+        },
+        {
+          "id": "c04-07",
+          "comment": "Seleciona Ano-Base 2026",
+          "command": "select",
+          "target": "id=calc-ano",
+          "targets": [["id=calc-ano", "id"]],
+          "value": "value=2026"
+        },
+        {
+          "id": "c04-08",
+          "comment": "Executa prévia salarial",
+          "command": "click",
+          "target": "id=btn-executar-calculo",
+          "targets": [["id=btn-executar-calculo", "id"]],
+          "value": ""
+        },
+        {
+          "id": "c04-09",
+          "comment": "Verifica observação Sem novas evoluções no ano para Marcos Pereira",
+          "command": "assertElementPresent",
+          "target": "xpath=//tbody/tr[th[contains(., 'Marcos Pereira')]]/td[3][contains(., 'Sem novas evoluções no ano')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c04-10",
+          "comment": "Verifica manutenção exata do salário em R$ 4.800,00",
+          "command": "assertElementPresent",
+          "target": "xpath=//tbody/tr[th[contains(., 'Marcos Pereira')]]/td[4][contains(., '4.800,00')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000005",
+      "name": "CT-05 – Cancelar gravação na caixa de confirmação (RF017)",
+      "commands": [
+        {
+          "id": "c05-01",
+          "comment": "Abre o protótipo",
+          "command": "open",
+          "target": "index.html",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c05-02",
+          "comment": "Limpa base mockada",
+          "command": "executeScript",
+          "target": "localStorage.removeItem('urgen_uc005_mock_v2');",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c05-03",
+          "comment": "Recarrega página limpa",
+          "command": "open",
+          "target": "index.html",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c05-04",
+          "comment": "Preenche credenciais do perfil RH",
+          "command": "executeScript",
+          "target": "document.getElementById('login-email').value='rh.teste@urgen.edu.br'; document.getElementById('login-password').value='Urgen@2026';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c05-06",
+          "comment": "Submete login",
+          "command": "click",
+          "target": "id=btn-login-submit",
+          "targets": [["id=btn-login-submit", "id"]],
+          "value": ""
+        },
+        {
+          "id": "c05-07",
+          "comment": "Executa prévia de 2026",
+          "command": "click",
+          "target": "id=btn-executar-calculo",
+          "targets": [["id=btn-executar-calculo", "id"]],
+          "value": ""
+        },
+        {
+          "id": "c05-08",
+          "comment": "Aciona Confirmar e Gravar Histórico",
+          "command": "click",
+          "target": "id=btn-confirmar-calculo",
+          "targets": [["id=btn-confirmar-calculo", "id"]],
+          "value": ""
+        },
+        {
+          "id": "c05-09",
+          "comment": "Clica em Cancelar dentro do modal de confirmação",
+          "command": "click",
+          "target": "css=#confirm-dialog button[value=\"cancel\"]",
+          "targets": [["css=#confirm-dialog button[value=\"cancel\"]", "css:finder"]],
+          "value": ""
+        },
+        {
+          "id": "c05-10",
+          "comment": "Valida mensagem de operação cancelada sem alterar salários",
+          "command": "assertText",
+          "target": "id=status-banner-text",
+          "targets": [["id=status-banner-text", "id"]],
+          "value": "Operação cancelada pelo RH. Nenhum salário foi alterado (Cenário C3 / CT-05)."
+        },
+        {
+          "id": "c05-11",
+          "comment": "Confirma que o Status Ano-Base 2026 permanece Em Aberto",
+          "command": "assertText",
+          "target": "xpath=//div[contains(@class,'stat-card') and span[contains(.,'Status Ano-Base 2026')]]/strong",
+          "targets": [],
+          "value": "Em Aberto"
+        }
+      ]
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000006",
+      "name": "CT-06 – Bloqueio sem regras parametrizadas (Ano-Base 2027)",
+      "commands": [
+        {
+          "id": "c06-01",
+          "comment": "Abre o protótipo",
+          "command": "open",
+          "target": "index.html",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c06-02",
+          "comment": "Limpa base mockada",
+          "command": "executeScript",
+          "target": "localStorage.removeItem('urgen_uc005_mock_v2');",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c06-03",
+          "comment": "Recarrega página limpa",
+          "command": "open",
+          "target": "index.html",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c06-04",
+          "comment": "Preenche credenciais do perfil RH",
+          "command": "executeScript",
+          "target": "document.getElementById('login-email').value='rh.teste@urgen.edu.br'; document.getElementById('login-password').value='Urgen@2026';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c06-06",
+          "comment": "Submete login",
+          "command": "click",
+          "target": "id=btn-login-submit",
+          "targets": [["id=btn-login-submit", "id"]],
+          "value": ""
+        },
+        {
+          "id": "c06-07",
+          "comment": "Seleciona Ano-Base 2027 (sem tabela de regras configurada)",
+          "command": "select",
+          "target": "id=calc-ano",
+          "targets": [["id=calc-ano", "id"]],
+          "value": "value=2027"
+        },
+        {
+          "id": "c06-08",
+          "comment": "Tenta executar o cálculo anual",
+          "command": "click",
+          "target": "id=btn-executar-calculo",
+          "targets": [["id=btn-executar-calculo", "id"]],
+          "value": ""
+        },
+        {
+          "id": "c06-09",
+          "comment": "Valida alerta orientativo de ausência de regras (E1)",
+          "command": "assertText",
+          "target": "id=status-banner-text",
+          "targets": [["id=status-banner-text", "id"]],
+          "value": "Configure as regras do plano de carreira antes de executar o cálculo."
+        },
+        {
+          "id": "c06-10",
+          "comment": "Confirma que botão de gravação não foi exibido",
+          "command": "assertElementNotPresent",
+          "target": "id=btn-confirmar-calculo",
+          "targets": [["id=btn-confirmar-calculo", "id"]],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000007",
+      "name": "CT-07 – Bloqueio duplicado 2026 e Consulta Individual ao Histórico (RF010)",
+      "commands": [
+        {
+          "id": "c07-01",
+          "comment": "Abre o protótipo",
+          "command": "open",
+          "target": "index.html",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c07-02",
+          "comment": "Limpa base mockada",
+          "command": "executeScript",
+          "target": "localStorage.removeItem('urgen_uc005_mock_v2');",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c07-03",
+          "comment": "Recarrega página limpa",
+          "command": "open",
+          "target": "index.html",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c07-04",
+          "comment": "Preenche credenciais do perfil RH",
+          "command": "executeScript",
+          "target": "document.getElementById('login-email').value='rh.teste@urgen.edu.br'; document.getElementById('login-password').value='Urgen@2026';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c07-06",
+          "comment": "Submete login",
+          "command": "click",
+          "target": "id=btn-login-submit",
+          "targets": [["id=btn-login-submit", "id"]],
+          "value": ""
+        },
+        {
+          "id": "c07-07",
+          "comment": "Executa prévia de 2026 (Todos)",
+          "command": "click",
+          "target": "id=btn-executar-calculo",
+          "targets": [["id=btn-executar-calculo", "id"]],
+          "value": ""
+        },
+        {
+          "id": "c07-08",
+          "comment": "1º fechamento: confirma gravação de 2026",
+          "command": "click",
+          "target": "id=btn-confirmar-calculo",
+          "targets": [["id=btn-confirmar-calculo", "id"]],
+          "value": ""
+        },
+        {
+          "id": "c07-09",
+          "comment": "Aceita diálogo de confirmação",
+          "command": "click",
+          "target": "id=confirm-accept-btn",
+          "targets": [["id=confirm-accept-btn", "id"]],
+          "value": ""
+        },
+        {
+          "id": "c07-10",
+          "comment": "Valida que 2026 foi fechado",
+          "command": "assertText",
+          "target": "xpath=//div[contains(@class,'stat-card') and span[contains(.,'Status Ano-Base 2026')]]/strong",
+          "targets": [],
+          "value": "Fechado"
+        },
+        {
+          "id": "c07-11",
+          "comment": "Tenta fechar o mesmo ano-base 2026 uma segunda vez (E2)",
+          "command": "click",
+          "target": "id=btn-confirmar-calculo",
+          "targets": [["id=btn-confirmar-calculo", "id"]],
+          "value": ""
+        },
+        {
+          "id": "c07-12",
+          "comment": "Valida bloqueio contra reprocessamento duplicado",
+          "command": "assertText",
+          "target": "id=status-banner-text",
+          "targets": [["id=status-banner-text", "id"]],
+          "value": "O fechamento anual de 2026 já foi processado anteriormente."
+        },
+        {
+          "id": "c07-13",
+          "comment": "Faz logout do RH",
+          "command": "click",
+          "target": "id=btn-logout",
+          "targets": [["id=btn-logout", "id"]],
+          "value": ""
+        },
+        {
+          "id": "c07-14",
+          "comment": "Preenche credenciais do Prof. João Silva (compatível com Firefox sem initKeyEvent)",
+          "command": "executeScript",
+          "target": "document.getElementById('login-email').value='joao.silva@urgen.edu.br'; document.getElementById('login-password').value='Urgen@2026';",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c07-16",
+          "comment": "Entra no sistema como Professor",
+          "command": "click",
+          "target": "id=btn-login-submit",
+          "targets": [["id=btn-login-submit", "id"]],
+          "value": ""
+        },
+        {
+          "id": "c07-17",
+          "comment": "Valida que o extrato exibe o novo salário de 2026 (R$ 11.475,00) do Prof. João Silva",
+          "command": "assertElementPresent",
+          "target": "xpath=//tbody/tr[th[normalize-space(.)='2026']]/td[3][contains(., '11.475,00')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c07-18",
+          "comment": "Valida isolamento RBAC: salários de outros servidores não aparecem na área autenticada",
+          "command": "assertElementNotPresent",
+          "target": "xpath=//div[@id='app-views']//*[contains(., 'Ana Paula Costa')]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "20000000-0000-4000-8000-000000000001",
+      "name": "Suite Completa UC005 (CT-01 a CT-07)",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "10000000-0000-4000-8000-000000000001",
+        "10000000-0000-4000-8000-000000000002",
+        "10000000-0000-4000-8000-000000000003",
+        "10000000-0000-4000-8000-000000000004",
+        "10000000-0000-4000-8000-000000000005",
+        "10000000-0000-4000-8000-000000000006",
+        "10000000-0000-4000-8000-000000000007"
+      ]
+    }
+  ],
+  "urls": [
+    "https://guicarramiloceub.github.io/testes/prototipo-urgen/"
+  ],
+  "plugins": []
+}
